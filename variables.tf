@@ -8,6 +8,12 @@ Required:
     - line_channel (block):
         - access_token (required)
         - secret (required)
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -17,6 +23,12 @@ EOT
     line_channel = list(object({
       access_token = string
       secret       = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
